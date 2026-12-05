@@ -25,5 +25,20 @@ Steps:
 Protein: about 30 g per serving. Ready in 10 minutes, one pan, no washing-up mountain.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+// Strict gate guard (1-1000 chars, no leading/trailing whitespace,
+// non-empty): fail loudly instead of emitting an entry the judges would
+// reject.
+if (
+  ENTRY.length < 1 ||
+  ENTRY.length > 1000 ||
+  ENTRY.trim() !== ENTRY
+) {
+  console.error(
+    `ENTRY failed gate check: ${ENTRY.length} chars (must be 1-1000, no leading/trailing whitespace).`,
+  );
+  process.exit(1);
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
